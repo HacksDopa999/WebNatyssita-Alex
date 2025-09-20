@@ -1,0 +1,121 @@
+
+body, html, .letter, .gift, .stars, .overlay {
+    -webkit-user-select: none; /* Chrome/Safari */
+    -moz-user-select: none;    /* Firefox */
+    -ms-user-select: none;     /* IE10+ */
+    user-select: none;         /* Estándar */
+}
+
+body, html {
+    margin:0;
+    padding:0;
+    width:100%;
+    height:100%;
+    background:black;
+    font-family:'Poppins', sans-serif;
+    overflow:hidden;
+}
+
+.universe {
+    width:100%;
+    height:100%;
+    position:relative;
+    overflow:hidden;
+}
+
+/* Contenedor de estrellas */
+.stars {
+    position:absolute;
+    width:100%;
+    height:100%;
+    z-index:0;
+}
+
+.star {
+    position:absolute;
+    background:white;
+    border-radius:50%;
+    opacity:0.8;
+    animation: twinkle 3s infinite alternate, moveStar 50s linear infinite;
+}
+
+/* Parpadeo */
+@keyframes twinkle {
+    0% { opacity:0.2; }
+    50% { opacity:1; }
+    100% { opacity:0.2; }
+}
+
+/* Movimiento ligero */
+@keyframes moveStar {
+    0% { transform:translate(0,0); }
+    25% { transform:translate(10px,-5px); }
+    50% { transform:translate(-10px,10px); }
+    75% { transform:translate(5px,-10px); }
+    100% { transform:translate(0,0); }
+}
+
+/* Caja de regalo */
+#gift-toggle { display:none; }
+.gift {
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    font-size:80px;
+    cursor:pointer;
+    z-index:2;
+    animation:pulse 1s infinite;
+    user-select:none;
+    transition:opacity 0.5s;
+}
+@keyframes pulse {
+    0%,100%{transform:translate(-50%, -50%) scale(1);}
+    50%{transform:translate(-50%, -50%) scale(1.2);}
+}
+#gift-toggle:checked + .gift { opacity:0; pointer-events:none; }
+
+/* Overlay */
+.overlay {
+    position:absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:1;
+}
+#gift-toggle:checked ~ .overlay { display:flex; }
+
+.love-img {
+    width:60%;
+    max-width:500px;
+    opacity:0.5;
+    border-radius:15px;
+    z-index:1;
+    position:relative;
+}
+
+.letter {
+    position:relative;
+    z-index:2;
+    background:rgba(255,255,255,0.9);
+    padding:20px 30px;
+    border-radius:15px;
+    box-shadow:0 0 15px pink;
+    text-align:center;
+    max-width:80%;
+}
+
+.letter h1 {
+    color:#ff1493;
+    font-size:2rem;
+    text-shadow:1px 1px 5px #fff;
+    margin-bottom:10px;
+}
+
+.letter p {
+    font-size:1rem;
+    color:#333;
+}
